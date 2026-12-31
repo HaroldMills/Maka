@@ -45,8 +45,16 @@ class MmrpCommandInterpreter101(SimpleCommandInterpreter):
         
         
     def _createCommands(self):
-        commands = [c(self) for c in _commandClasses]
-        return dict((c.name, c) for c in commands)
+        commands = {}
+        self.commandErrors = []
+        for commandClass in _commandClasses:
+            try:
+                command = commandClass(self)
+            except CommandInterpreterError as e:
+                self.commandErrors.append(str(e))
+            else:
+                commands[command.name] = command
+        return commands
 
 
     def _getCurrentDateAndTime(self):
