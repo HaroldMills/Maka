@@ -279,8 +279,12 @@ class MainWindow(QMainWindow):
         self._insertObservations(0, len(self._document.observations))
         
         self._commandInterpreter = _getCommandInterpreter(self._document)
-        
         self._updateUi()
+
+        errors = getattr(self._commandInterpreter, 'commandErrors', ())
+        if errors:
+            message = 'The following commands could not be loaded:\n\n' + '\n\n'.join(errors)
+            QMessageBox.critical(self, 'Command Errors', message)
         
                 
     def _onDocumentEdit(self, edit):
